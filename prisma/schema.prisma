@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String  @id @default(cuid())
+  username String  @unique
+  password String
+}
+
+model Trade {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  ticker      String
+  side        String
+  price       Float
+  assetClass  String
+  description String?
+  isPublic    Boolean  @default(false)
+  imagePath   String?
+}

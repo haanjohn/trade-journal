@@ -1,0 +1,16 @@
+services:
+  trade-journal:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:./prisma/dev.db
+      - JWT_SECRET=trade-journal-secret-key-change-in-production
+    volumes:
+      - trade-journal-db:/app/prisma
+      - trade-journal-uploads:/app/public/uploads
+    restart: always
+
+volumes:
+  trade-journal-db:
+  trade-journal-uploads:
